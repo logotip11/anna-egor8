@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анна и Егор - Наша история</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b8b;
+            --secondary-color: #6a5af9;
+            --accent-color: #4ecdc4;
+            --light-color: #f9f7fe;
+            --dark-color: #2d2b55;
+            --text-color: #333344;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.95), rgba(106, 90, 249, 0.9));
+            color: white;
+            padding: 100px 0 150px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+        
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: white;
+            font-size: 24px;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .names {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .names span {
+            color: var(--accent-color);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .timeline {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            display: inline-block;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-date {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            margin-right: 15px;
+            min-width: 110px;
+            text-align: center;
+        }
+        
+        /* Main content */
+        main {
+            padding-bottom: 80px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+        
+        /* Gallery section */
+        .gallery-container {
+            margin-bottom: 80px;
+        }
+        
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .photo-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .photo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background-color: #f0f0f0;
+        }
+        
+        .photo-info {
+            padding: 25px;
+        }
+        
+        .photo-date {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .photo-date i {
+            margin-right: 8px;
+        }
+        
+        .photo-description {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Special highlight for the new photo */
+        .photo-card.highlighted {
+            position: relative;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .photo-card.highlighted::before {
+            content: 'НОВОЕ!';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        /* Add photo form */
+        .add-photo-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--dark-color);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Raleway', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: var(--border-radius);
+            background-color: #fafafa;
+            transition: var(--transition);
+            text-align: center;
+            height: 120px;
+            flex-direction: column;
+        }
+        
+        .file-upload-label:hover, .file-upload-input:focus + .file-upload-label {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 107, 139, 0.05);
+        }
+        
+        .file-upload-label i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+            width: 100%;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn i {
+            margin-right: 10px;
+        }
+        
+        /* Instructions section */
+        .instructions {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .instructions-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            text-align: center;
+        }
+        
+        .instructions-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .instructions-list li i {
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Memories section */
+        .memories-section {
+            background: linear-gradient(135deg, #f9f7fe 0%, #f0edff 100%);
+            padding: 80px 0;
+            border-radius: var(--border-radius);
+            margin-bottom: 80px;
+        }
+        
+        .memories-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .memory-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .memory-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .memory-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .memory-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        
+        .footer-heart {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .footer-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        /* Modal for full-size image */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .modal-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Placeholder for images */
+        .image-placeholder {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(45deg, #f8f8f8, #eaeaea);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.1rem;
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .names {
+                font-size: 3.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .add-photo-section, .instructions {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .names {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .timeline {
+                padding: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .timeline-date {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .gallery-controls {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .memory-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .instructions-list li {
+                padding-left: 35px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .names {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            header {
+                padding: 60px 0 100px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-photo-section, .instructions {
+                padding: 30px 20px;
+            }
+            
+            .instructions-list li {
+                padding-left: 30px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with couple names -->
+    <header>
+        <div class="hearts-bg" id="heartsContainer"></div>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="names">Анна <span>&</span> Егор</h1>
+                <p class="subtitle">Наша история любви, запечатленная в моментах и воспоминаниях</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">14 февраля 2022</div>
+                        <div class="timeline-text">Первое свидание</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">20 мая 2022</div>
+                        <div class="timeline-text">Стали парой</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">10 сентября 2023</div>
+                        <div class="timeline-text">Первое путешествие вместе</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Instructions section -->
+        <!-- Gallery section -->
+        <section class="gallery-container container">
+            <h2 class="section-title">Наша галерея</h2>
+            
+            <div class="gallery-controls">
+                <button class="filter-btn active" data-filter="all">Все фото</button>
+                <button class="filter-btn" data-filter="together">Вместе</button>
+                <button class="filter-btn" data-filter="travel">Путешествия</button>
+                <button class="filter-btn" data-filter="special">Особые моменты</button>
+                <button class="filter-btn" data-filter="everyday">Повседневность</button>
+                <button class="filter-btn" data-filter="tech">Технические</button>
+            </div>
+            
+            <div class="gallery-grid" id="photoGallery">
+                <!-- Photos will be loaded here dynamically -->
+            </div>
+            
+            <!-- Empty state message -->
+            <div id="emptyGallery" style="text-align: center; padding: 50px; display: none;">
+                <div style="font-size: 5rem; color: #ddd; margin-bottom: 20px;">
+                    <i class="fas fa-images"></i>
+                </div>
+                <h3 style="color: #777; margin-bottom: 15px;">Галерея пока пуста</h3>
+                <p style="color: #999; max-width: 500px; margin: 0 auto;">
+                    Добавьте ваши первые фотографии через форму ниже. Все фотографии будут сохранены в вашем браузере.
+                </p>
+            </div>
+        </section>
+
+        <!-- Add photo section -->
+        <section class="container">
+            <div class="add-photo-section">
+                <h3 class="form-title">Добавить новое воспоминание</h3>
+                <form id="addPhotoForm">
+                    <div class="form-group">
+                        <label class="form-label" for="photoDate">Дата <span style="color: #999;">(обязательно)</span></label>
+                        <input type="date" id="photoDate" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="photoDescription">Описание фотографии</label>
+                        <textarea id="photoDescription" class="form-textarea" placeholder="Опишите этот момент, место или эмоции..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="photoCategory">Категория</label>
+                        <select id="photoCategory" class="form-input">
+                            <option value="together">Вместе</option>
+                            <option value="travel">Путешествия</option>
+                            <option value="special">Особые моменты</option>
+                            <option value="everyday">Повседневность</option>
+                            <option value="tech">Технические</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Фотография <span style="color: #999;">(обязательно, JPEG, PNG)</span></label>
+                        <div class="file-upload">
+                            <input type="file" id="photoFile" class="file-upload-input" accept="image/*" required>
+                            <label for="photoFile" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span id="fileName">Нажмите для загрузки фотографии</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn"><i class="fas fa-heart"></i> Добавить воспоминание</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Special memories section -->
+        <section class="memories-section">
+            <div class="container memories-container">
+                <h2 class="section-title">Наши особые моменты</h2>
+                
+                <div class="memory-cards">
+                    <div class="memory-card">
+                        <div class="memory-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="memory-title">Первая встреча</h3>
+                        <p>Мы встретились на выставке современного искусства. Разговорились около картины, которая нам обоим не понравилась. Ирония судьбы!</p>
+                    </div>
+                    
+                    <div class="memory-card">
+                        <div class="memory-icon">
+                            <i class="fas fa-umbrella-beach"></i>
+                        </div>
+                        <h3 class="memory-title">Первое путешествие</h3>
+                        <p>Крым, сентябрь 2023. Первый совместный отпуск, море, горы и бесконечные разговоры до самого утра.</p>
+                    </div>
+                    
+                    <div class="memory-card">
+                        <div class="memory-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="memory-title">Технические проекты</h3>
+                        <p>Наше совместное увлечение технологиями и программированием. Мы вместе работаем над проектами и делимся знаниями.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="footer-quote">"Любовь — это не просто чувство, это искусство, которое мы создаем вместе каждый день"</p>
+            <p>Анна и Егор</p>
+            <p class="copyright">© 2025 Наша история. Все права на счастье защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for full-size image -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <div class="modal-content">
+            <img class="modal-img" id="modalImage" src="" alt="Full size image">
+        </div>
+    </div>
+
+    <script>
+        // Initialize hearts background
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random position
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // Random size
+                const size = Math.random() * 20 + 15;
+                heart.style.fontSize = `${size}px`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Initial photos with placeholders
+        const initialPhotos = [
+            {
+                id: 1,
+                date: "14 февраля 2022",
+                description: "Наше первое свидание в уютном кафе. Я был так нервничал, но твоя улыбка сразу меня успокоила.",
+                category: "together",
+                image: null // Will be replaced when user adds a photo
+            },
+            {
+                id: 2,
+                date: "20 мая 2022",
+                description: "День, когда мы официально стали парой. Прогулка по ночному городу и разговоры до рассвета.",
+                category: "special",
+                image: null
+            },
+        
+        ];
+        
+        // Load photos from localStorage or use initial data
+        let photos = JSON.parse(localStorage.getItem('annaEgorPhotos')) || initialPhotos;
+        
+        // Update empty state visibility
+        function updateEmptyState() {
+            const emptyGallery = document.getElementById('emptyGallery');
+            const hasPhotos = photos.some(photo => photo.image !== null);
+            
+            if (hasPhotos) {
+                emptyGallery.style.display = 'none';
+            } else {
+                emptyGallery.style.display = 'block';
+            }
+        }
+        
+        // Render photo gallery
+        function renderGallery(filter = 'all') {
+            const gallery = document.getElementById('photoGallery');
+            gallery.innerHTML = '';
+            
+            const filteredPhotos = filter === 'all' 
+                ? photos 
+                : photos.filter(photo => photo.category === filter);
+            
+            filteredPhotos.forEach(photo => {
+                // Skip photos without images
+                if (!photo.image && photo.id !== 7) return;
+                
+                const photoCard = document.createElement('div');
+                photoCard.className = 'photo-card';
+                photoCard.dataset.category = photo.category;
+                
+                // Add highlighted class for the new photo
+                if (photo.highlighted) {
+                    photoCard.classList.add('highlighted');
+                }
+                
+                // Create image or placeholder
+                let imageContent = '';
+                if (photo.image) {
+                    imageContent = `<img src="${photo.image}" alt="Фото Анны и Егора" class="photo-img">`;
+                } else if (photo.id === 7) {
+                    // Special placeholder for the technical photo
+                    imageContent = `
+                        <div class="image-placeholder">
+                            <i class="fas fa-file-image"></i>
+                            <span>IMG_7576.jpeg</span>
+                            <small style="margin-top: 10px;">(загрузите через форму ниже)</small>
+                        </div>
+                    `;
+                } else {
+                    imageContent = `
+                        <div class="image-placeholder">
+                            <i class="fas fa-camera"></i>
+                            <span>Добавьте фото</span>
+                        </div>
+                    `;
+                }
+                
+                photoCard.innerHTML = `
+                    ${imageContent}
+                    <div class="photo-info">
+                        <div class="photo-date"><i class="far fa-calendar"></i> ${photo.date}</div>
+                        <p class="photo-description">${photo.description}</p>
+                    </div>
+                `;
+                
+                // Add click event to open image in modal if image exists
+                if (photo.image) {
+                    const imgElement = photoCard.querySelector('.photo-img');
+                    imgElement.addEventListener('click', () => {
+                        openModal(photo.image);
+                    });
+                }
+                
+                gallery.appendChild(photoCard);
+            });
+            
+            // Update empty state
+            updateEmptyState();
+        }
+        
+        // Filter gallery by category
+        function setupFilterButtons() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get filter value
+                    const filter = this.dataset.filter;
+                    
+                    // Render gallery with filter
+                    renderGallery(filter);
+                });
+            });
+        }
+        
+        // Handle form submission for adding new photo
+        function setupPhotoForm() {
+            const form = document.getElementById('addPhotoForm');
+            const fileInput = document.getElementById('photoFile');
+            const fileNameSpan = document.getElementById('fileName');
+            
+            // Update file name when file is selected
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileNameSpan.textContent = this.files[0].name;
+                } else {
+                    fileNameSpan.textContent = 'Нажмите для загрузки фотографии';
+                }
+            });
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const dateInput = document.getElementById('photoDate');
+                const descriptionInput = document.getElementById('photoDescription');
+                const categoryInput = document.getElementById('photoCategory');
+                
+                // Validate file
+                if (!fileInput.files || !fileInput.files[0]) {
+                    alert('Пожалуйста, выберите фотографию');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                
+                // Check file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Файл слишком большой. Максимальный размер - 5MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    // Format date
+                    let formattedDate;
+                    if (dateInput.value) {
+                        const dateObj = new Date(dateInput.value);
+                        formattedDate = dateObj.toLocaleDateString('ru-RU', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+                    } else {
+                        formattedDate = new Date().toLocaleDateString('ru-RU', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+                    }
+                    
+                    // Create new photo object
+                    const newPhoto = {
+                        id: photos.length + 1,
+                        date: formattedDate,
+                        description: descriptionInput.value || 'Без описания',
+                        category: categoryInput.value,
+                        image: e.target.result,
+                        highlighted: true // New photos are highlighted
+                    };
+                    
+                    // Add to photos array
+                    photos.push(newPhoto);
+                    
+                    // Save to localStorage
+                    try {
+                        localStorage.setItem('annaEgorPhotos', JSON.stringify(photos));
+                    } catch (e) {
+                        if (e.name === 'QuotaExceededError') {
+                            alert('Превышен лимит хранилища. Удалите некоторые старые фотографии.');
+                            return;
+                        }
+                    }
+                    
+                    // Render gallery with current filter
+                    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+                    renderGallery(activeFilter);
+                    
+                    // Reset form
+                    form.reset();
+                    fileNameSpan.textContent = 'Нажмите для загрузки фотографии';
+                    
+                    // Set today's date
+                    const today = new Date().toISOString().split('T')[0];
+                    dateInput.value = today;
+                    
+                    // Show success message
+                    alert('Фотография успешно добавлена!');
+                    
+                    // Scroll to the new photo
+                    setTimeout(() => {
+                        const lastPhoto = document.querySelector('.photo-card:last-child');
+                        if (lastPhoto) {
+                            lastPhoto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }, 300);
+                };
+                
+                reader.onerror = function() {
+                    alert('Ошибка при чтении файла');
+                };
+                
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Modal functionality
+        function setupModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+            
+            // Open modal with image
+            window.openModal = function(imageSrc) {
+                modalImage.src = imageSrc;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            
+            // Close modal when clicking X
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside the image
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.style.display === 'flex') {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+        
+        // Clear all photos (for debugging)
+        function clearAllPhotos() {
+            if (confirm('Удалить все фотографии?')) {
+                localStorage.removeItem('annaEgorPhotos');
+                photos = [...initialPhotos];
+                renderGallery();
+                alert('Все фотографии удалены');
+            }
+        }
+        
+        // Add clear button for debugging
+        function addClearButton() {
+            const clearBtn = document.createElement('button');
+            clearBtn.textContent = 'Очистить все фото (для отладки)';
+            clearBtn.style.cssText = `
+                display: block;
+                margin: 20px auto;
+                padding: 10px 20px;
+                background: #ff4444;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 0.9rem;
+            `;
+            clearBtn.addEventListener('click', clearAllPhotos);
+            
+            // Add to footer
+            const footer = document.querySelector('footer .container');
+            footer.appendChild(clearBtn);
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            renderGallery();
+            setupFilterButtons();
+            setupPhotoForm();
+            setupModal();
+            
+            // Set today's date as default in the form
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('photoDate').value = today;
+            
+            // Add clear button for debugging
+            addClearButton();
+            
+            console.log('Сайт для Анны и Егора загружен!');
+            console.log('Добавлено фотографий:', photos.filter(p => p.image).length);
+        });
+    </script>
+</body>
+</html>
